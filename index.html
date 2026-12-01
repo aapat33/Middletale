@@ -120,7 +120,7 @@ function fight(){
     B.bp+=7;
     if(ok()&&cur===5&&R()<.1){say('* Bode dodged your attack!',bossTurn)}else if(ok()&&cur===2&&B.turn<6){say('* Sans dodged your attack. “you’ll never land one.”',bossTurn)}else if(ok()){const dist=Math.abs(B.bp-200)/200;const dmg=Math.max(1,Math.round(d.atk*(1-dist)+2));
       B.hp=Math.max(0,B.hp-dmg);B.shake=30;B.dmg=dmg;
-      say('* You hit DEVESH for '+dmg+' damage!',()=>B.hp<=0?win(false):bossTurn());B.ph='text'}
+      say('* You hit '+NM()+' for '+dmg+' damage!',()=>B.hp<=0?win(false):bossTurn());B.ph='text'}
     else if(B.bp>400)say('* You missed.',bossTurn);
   }
   else if(ph==='dodge'){
@@ -293,7 +293,7 @@ function drawBattle(){
   x.strokeStyle='#fff';x.lineWidth=5;
   if(dodge)x.strokeRect(bx,by,bw,bh);else x.strokeRect(30,by,580,bh);
   if(ph==='text'){wrap(B.txt.slice(0,Math.floor(B.ti)),50,by+36)}
-  if(ph==='menu')wrap('* DEVESH approaches.',50,by+36);
+  if(ph==='menu')wrap('* '+NM()+' approaches.',50,by+36);
   if(ph==='act'){['CHECK','TALK','CALM'].forEach((s,i)=>T('* '+s,90,by+40+i*30,22,'#fff'));heart(66,by+34+B.s*30)}
   if(ph==='item'){T(B.buns>0?'* CINNAMON BUN x'+B.buns:'* (empty)',90,by+40,22,'#fff');heart(66,by+34);T('X = back',560,by+110,14,'#888','right')}
   if(ph==='bar'){
@@ -304,7 +304,7 @@ function drawBattle(){
   }
   if(dodge){
     for(const o of B.b){
-      if(o.k==='p'){x.fillStyle=o.c||'#fe8';x.beginPath();x.arc(o.x,o.y,8,0,7);x.fill();x.fillStyle=o.c?'#000':'#a60';x.fillRect(o.x-1,o.y-8,2,16);x.fillRect(o.x-8,o.y-1,16,2)}else if(o.k==='bb'){x.fillStyle='#f80';x.beginPath();x.arc(o.x,o.y,10,0,7);x.fill();x.fillStyle='#000';x.fillRect(o.x-1,o.y-10,2,20);x.fillRect(o.x-10,o.y-1,20,2)}else if(o.k==='sp')spDraw(o);else if(o.k==='sw'){x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=8;x.beginPath();x.arc(320,175,o.r,o.a+.3,o.a+2*Math.PI-.3);x.stroke()}else if(o.k==='fp')fpDraw(o)else if(o.k==='k')jkDraw(o);else if(o.k==='q')jqDraw(o);else if(o.k==='c')jcDraw(o);else if(o.k==='w')jwDraw(o);else if(o.k==='o'){x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();x.fillStyle='#fff';x.fillRect(o.x,o.y,o.w,o.h);x.restore()}else if(o.k==='g')gDraw(o);else if(o.k==='u'){x.strokeStyle='#8cf';x.lineWidth=2;x.beginPath();x.arc(o.x,o.y,9,0,7);x.stroke()}else if(o.k==='f'){x.fillStyle='#f40';x.beginPath();x.arc(o.x,o.y,10,0,7);x.fill();
+      if(o.k==='p'){x.fillStyle=o.c||'#fe8';x.beginPath();x.arc(o.x,o.y,8,0,7);x.fill();x.fillStyle=o.c?'#000':'#a60';x.fillRect(o.x-1,o.y-8,2,16);x.fillRect(o.x-8,o.y-1,16,2)}else if(o.k==='bb'){x.fillStyle='#f80';x.beginPath();x.arc(o.x,o.y,10,0,7);x.fill();x.fillStyle='#000';x.fillRect(o.x-1,o.y-10,2,20);x.fillRect(o.x-10,o.y-1,20,2)}else if(o.k==='sp')spDraw(o);else if(o.k==='sw'){x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=8;x.beginPath();x.arc(320,175,o.r,o.a+.3,o.a+2*Math.PI-.3);x.stroke()}else if(o.k==='fp')fpDraw(o);else if(o.k==='k')jkDraw(o);else if(o.k==='q')jqDraw(o);else if(o.k==='c')jcDraw(o);else if(o.k==='w')jwDraw(o);else if(o.k==='o'){x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();x.fillStyle='#fff';x.fillRect(o.x,o.y,o.w,o.h);x.restore()}else if(o.k==='g')gDraw(o);else if(o.k==='u'){x.strokeStyle='#8cf';x.lineWidth=2;x.beginPath();x.arc(o.x,o.y,9,0,7);x.stroke()}else if(o.k==='f'){x.fillStyle='#f40';x.beginPath();x.arc(o.x,o.y,10,0,7);x.fill();
         x.fillStyle='#fd0';x.beginPath();x.arc(o.x,o.y,5,0,7);x.fill();
         x.fillStyle='#f90';x.fillRect(o.x-4,o.y-22,8,14)}
       else{
